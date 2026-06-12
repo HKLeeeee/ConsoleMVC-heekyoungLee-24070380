@@ -5,9 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Sample 도메인 엔티티 단위 테스트.
- */
 class SampleTest {
 
     @Test

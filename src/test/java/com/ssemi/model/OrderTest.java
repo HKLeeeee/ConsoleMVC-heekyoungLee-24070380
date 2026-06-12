@@ -5,9 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Order 도메인 엔티티 단위 테스트 — 상태 전이 검증 중점.
- */
 class OrderTest {
 
     private Order makeOrder() {

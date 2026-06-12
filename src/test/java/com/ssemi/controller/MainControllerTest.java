@@ -11,11 +11,6 @@ import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * MainController 단위 테스트.
- * View 는 실제 ConsoleView 를 stdout 캡처 방식으로 검증한다.
- * Scanner 의존 메서드(readMenuNumber)는 route() 를 직접 호출하여 우회한다.
- */
 class MainControllerTest {
 
     private ByteArrayOutputStream outCapture;
@@ -27,12 +22,9 @@ class MainControllerTest {
         outCapture = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outCapture));
 
-        // Scanner 사용 없이 route()만 테스트하므로 빈 InputStream 전달
         view = new ConsoleView();
         controller = new MainController(view);
     }
-
-    // ---- MenuInput 유효성 검사 ----
 
     @Test
     @DisplayName("0~6 범위의 입력은 유효한 메뉴 번호로 인정된다")
@@ -51,12 +43,9 @@ class MainControllerTest {
         assertFalse(MenuInput.isValid(Integer.MAX_VALUE));
     }
 
-    // ---- 컨트롤러 라우팅 ----
-
     @Test
     @DisplayName("[0] 입력 시 isRunning()이 false로 전환된다")
     void exitMenuStopsLoop() {
-        // run()을 직접 호출하면 Scanner 블로킹이 발생하므로 route() 단독 호출
         controller.route(MenuInput.EXIT);
 
         assertFalse(controller.isRunning(), "EXIT 입력 후 isRunning() 은 false여야 합니다.");
