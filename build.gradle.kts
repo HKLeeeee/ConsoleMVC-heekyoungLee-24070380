@@ -1,9 +1,14 @@
 plugins {
     id("java")
+    application
 }
 
-group = "org.example"
+group = "com.ssemi"
 version = "1.0-SNAPSHOT"
+
+application {
+    mainClass.set("com.ssemi.App")
+}
 
 repositories {
     mavenCentral()
